@@ -67,3 +67,10 @@ footer nav a,.offices a{color:#e5ddcf}
  .phase-dot{left:-40px}
  .phase-track li.phase:before{margin:0 0 6px}
 }
+/* Equipe: mesmo efeito da IBR, título atrás das pessoas, em amarelo Atribi. */
+.portrait{background:linear-gradient(white 23.483%,transparent 23.483%),linear-gradient(125deg,#ffd679,#f2a503 70%,#e09600)}
+.portrait:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#140d03b8);pointer-events:none}
+.team .caption{z-index:1}
+.team .caption .pill{color:#fff;border-color:#4a453d;background:linear-gradient(175deg,#3a3732,#141311);box-shadow:0 5px 13px #0003}
+.team .caption .pill .arrow{color:#1b1a18;background:linear-gradient(160deg,#fff,#ffd679)}
+@media(max-width:850px){.team{background:#161513}.portrait:after{display:none}}
