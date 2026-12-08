@@ -1,0 +1,238 @@
+@media all {
+  :root {
+    --ease: cubic-bezier(0.2, 0.76, 0.22, 1);
+  }
+  .facade:before,
+  .facade:after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    animation-duration: 1.65s;
+    animation-delay: 0.38s;
+    animation-timing-function: cubic-bezier(0.6, 0.04, 0.16, 1);
+    animation-fill-mode: both;
+  }
+  .facade:before {
+    inset: 0;
+    background: url(assets/fachada.webp) center/cover;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(90deg, transparent 25%, black 28%);
+    animation-name: uncover;
+  }
+  .facade:after {
+    left: 74%;
+    top: 16.25%;
+    bottom: 0;
+    width: 2px;
+    background: #e4fbff;
+    box-shadow:
+      0 0 8px 2px #8adfff,
+      0 0 26px 7px #3baff6aa;
+    animation-name: scan;
+  }
+  @keyframes uncover {
+    from {
+      clip-path: inset(15% 50% 0 26%);
+    }
+    to {
+      clip-path: inset(15% 50% 0 50%);
+      visibility: hidden;
+    }
+  }
+  @keyframes scan {
+    0% {
+      opacity: 0;
+    }
+    12%,
+    75% {
+      opacity: 0.94;
+    }
+    100% {
+      left: 50%;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+  @keyframes lettering {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100%);
+      transform: translateY(14px);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .wordmark {
+    animation: lettering 1s var(--ease) 0.08s backwards;
+  }
+  h1 span {
+    animation: rise 0.82s var(--ease) 0.22s backwards;
+  }
+  h1 span + span {
+    animation-delay: 0.34s;
+  }
+  .hero .caption p {
+    animation: rise 0.74s var(--ease) 0.47s backwards;
+  }
+  .hero .caption .pill {
+    animation: rise 0.7s var(--ease) 0.57s backwards;
+  }
+  .pill .arrow svg,
+  .controls svg {
+    transition: transform 0.32s var(--ease);
+  }
+  .pill:hover .arrow svg,
+  .controls button:hover svg {
+    transform: translateX(2px);
+  }
+  .pill:active,
+  .controls button:active {
+    scale: 0.97;
+  }
+  .card {
+    transition-timing-function: var(--ease);
+  }
+  .card .info {
+    transition:
+      opacity 0.25s,
+      left 0.52s var(--ease);
+  }
+  .card[data-slot="main"] .tags {
+    animation: rise 0.5s var(--ease) 0.18s backwards;
+  }
+  .card {
+    translate: var(--drag, 0px) 0;
+    transition-property: left, top, width, height, opacity, translate;
+    transition-duration: 0.65s, 0.65s, 0.65s, 0.65s, 0.38s, 0.42s;
+  }
+  .deck.dragging .card {
+    transition-duration: 0.65s, 0.65s, 0.65s, 0.65s, 0.38s, 0s;
+  }
+  .cube {
+    transition: transform 0.85s var(--ease);
+  }
+  .integrated .cube {
+    transform: rotate(60deg);
+  }
+  .stack:before {
+    transition: opacity 0.4s;
+  }
+  .integrated .stack {
+    scale: 1.12;
+  }
+  .stack {
+    transition: scale 0.95s var(--ease);
+  }
+  dialog[open] {
+    animation: open-detail 0.38s var(--ease);
+  }
+  dialog[open]::backdrop {
+    animation: shade 0.25s ease;
+  }
+  @keyframes open-detail {
+    from {
+      opacity: 0;
+      transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(0.72);
+    }
+  }
+  @keyframes shade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 850px) {
+    header nav.open {
+      animation: shade 0.24s ease;
+    }
+    header nav.open a {
+      animation: rise 0.4s var(--ease) backwards;
+    }
+    header nav.open a:nth-child(2) {
+      animation-delay: 35ms;
+    }
+    header nav.open a:nth-child(3) {
+      animation-delay: 70ms;
+    }
+    header nav.open a:nth-child(4) {
+      animation-delay: 105ms;
+    }
+    header nav.open a:nth-child(5) {
+      animation-delay: 140ms;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline-name: --hero;
+    }
+    .facade {
+      animation: approach linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes approach {
+      to {
+        scale: 1.085;
+      }
+    }
+    .team {
+      view-timeline-name: --team;
+    }
+    .team-title {
+      animation: depth linear both;
+      animation-timeline: --team;
+      animation-range: entry 0% exit 65%;
+    }
+    @keyframes depth {
+      from {
+        translate: 0 2%;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+  }
+}
+
+@media all {
+  .facade:not(.loaded):before,
+  .facade:not(.loaded):after {
+    animation-play-state: paused;
+  }
+  .discipline.waiting,
+  .deck.waiting,
+  #model.waiting {
+    opacity: 0;
+  }
+  .portrait.waiting .team-title {
+    transform: translateY(21%);
+  }
+  .portrait.waiting img:last-child {
+    opacity: 0.35;
+  }
+  .reach.waiting .panorama {
+    clip-path: inset(0 75% 0 0);
+    opacity: 0.25;
+  }
+  .waiting:focus-within {
+    opacity: 1;
+  }
+  @media (min-width: 851px) {
+    .projects {
+      overflow: clip;
+      overflow-clip-margin: 8px;
+    }
+  }
+}
+@media (scripting: none) {
+  .facade:before,
+  .facade:after {
+    display: none;
+  }
+}

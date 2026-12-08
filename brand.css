@@ -1,0 +1,46 @@
+/* Identidade Atribi sobre a base da IBR: amarelo #f2a503 e grafite. */
+body{color:#1b1a18}
+p{color:#57534c}
+:focus-visible{outline-color:#e09600}
+.pill{color:#1b1a18;border-color:#ffd77a;background:linear-gradient(175deg,#ffc53dcc,#f2a503ee 45%,#e09600e0 78%,#ffc847dd);box-shadow:inset 0 1px 3px #ffffff80,inset 0 -3px 8px #fff1c445,0 5px 13px #5a3b0033}
+.pill:hover{box-shadow:inset 0 2px 5px #ffffff80,0 7px 20px #8a5a0055}
+.pill .arrow{color:#fff;background:linear-gradient(160deg,#3a3732,#141311);box-shadow:inset 0 1px 2px #ffffff40}
+.hero{background:#f2a503}
+.hero:after{background:radial-gradient(ellipse 58% 65% at 13% 91%,#1b1206c4,transparent),linear-gradient(#f2a50322,transparent 40%,#140d0378 80%,#120c04d0)}
+.facade:after{background:#fff7e0;box-shadow:0 0 8px 2px #ffd36b,0 0 26px 7px #f2a503aa}
+header{color:#1b1a18}
+.logo{display:flex;align-items:center;gap:.38em;font-size:clamp(22px,17px + .8cqw,32px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.logo:before{content:"";width:1.25em;height:1.25em;background:url(assets/logo.svg) center/contain no-repeat}
+.about{padding-top:6cqw}
+.about .lead{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.about .lead span{border:1px solid #e6d4a8;background:#fff8e6;border-radius:99px;padding:6px 14px;font-size:clamp(13px,11px + .2cqw,16px);font-weight:600}
+dt{color:#6b655b}
+.services:before{background:linear-gradient(135deg,#2e2a25,#151412 85%)}
+.line{background:#f2a503e6}
+.zoom{border-color:#f2a503}
+.description>span{color:#e9e2d4}
+.discipline:is(:hover,:focus-visible) .zoom{box-shadow:0 0 0 5px #f2a50566}
+.discipline:focus-visible .pin{outline-color:#f2a503}
+dialog{color:#1b1a18}dialog::backdrop{background:#15120dbf}
+.card{background:#3a352d}.card:after{background:linear-gradient(transparent 29%,#140d0322 47%,#140d03d9)}
+.index{color:#1b1a18}
+.controls button{border-color:#d9c79f}.controls button:hover{background:#fff1cc}
+.tech:before{background:linear-gradient(155deg,#ffefc4,#fffaf0)}
+small{color:#a86e00}
+li{border-top-color:#e6d4a8}li:last-child{border-bottom-color:#e6d4a8}li:before{color:#c98500}
+.cube{color:#a86e00}.stack:before{border-color:#d8c08a}.floor span:before{background:#a86e00}
+footer.panel{background:#161513}
+.call{background:linear-gradient(110deg,#f2a503,#ffc44a);color:#1b1a18}
+.call .pill{color:#fff;border-color:#4a453d;background:linear-gradient(175deg,#3a3732,#141311);box-shadow:0 5px 13px #0003}
+.call .pill .arrow{color:#1b1a18;background:linear-gradient(160deg,#fff,#ffd679)}
+.contact .logo{color:#fff}
+.contact p,.legal{color:#bdb2a0}
+footer nav a,.offices a{color:#e5ddcf}
+.offices strong:before{background:#f2a503;box-shadow:0 0 0 4px #f2a50533}
+.legal .arrow,.social a{border-color:#ffffff33}
+@media(max-width:850px){
+ header nav a:hover{background:#fff4d6}
+ .hero:after{background:linear-gradient(transparent 36%,#1a110544 51%,#140d04f5 92%)}
+ .description:after{color:#ffd27a}
+ .call{padding-bottom:40px}
+}
