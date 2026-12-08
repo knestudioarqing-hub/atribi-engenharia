@@ -122,13 +122,24 @@
       </section>
       <section class="team panel" id="equipe">
         <div class="portrait">
-          <img class="team-title" src="assets/equipe-titulo.svg" alt="" /><img
-            width="1408"
-            height="890"
-            loading="lazy"
-            src="assets/equipe.webp"
-            alt="Equipe da Atribi Engenharia no corredor do escritório, com camisetas da empresa"
-          />
+          <picture
+            ><source media="(max-width: 850px)" srcset="assets/equipe-titulo-m.svg" /><img
+              class="team-title"
+              src="assets/equipe-titulo.svg"
+              alt=""
+          /></picture>
+          <picture
+            ><source
+              media="(max-width: 850px)"
+              srcset="assets/equipe-m.webp"
+              width="1000"
+              height="1150" /><img
+              width="1408"
+              height="890"
+              loading="lazy"
+              src="assets/equipe.webp"
+              alt="Equipe da Atribi Engenharia no corredor do escritório, com camisetas da empresa"
+          /></picture>
         </div>
         <div class="caption">
           <h2>Pessoas que compartilham<br />o mesmo propósito.</h2>
