@@ -8,3 +8,4 @@ package-lock.json
 
 .git/
 abrir-localhost.bat
+server.js

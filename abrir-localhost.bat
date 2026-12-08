@@ -1,4 +1,5 @@
 @echo off
 cd /d "%~dp0"
-start "" http://localhost:3000
-npx --yes serve -l 3000 .
+where node >nul 2>nul || (echo Node.js nao encontrado. Instale em https://nodejs.org e tente de novo. & pause & exit /b 1)
+node server.js
+pause

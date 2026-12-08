@@ -9,7 +9,7 @@ Site estático (HTML, CSS e JavaScript, sem build), na mesma base do site da IBR
 
 ## Rodar local
 
-Windows: dois cliques em `abrir-localhost.bat`, ou `npm start`. Abre em http://localhost:3000.
+Windows: dois cliques em `abrir-localhost.bat`, ou `node server.js`. Abre em http://localhost:3000.
 
 ## Pendências
 
