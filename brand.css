@@ -44,3 +44,6 @@ footer nav a,.offices a{color:#e5ddcf}
  .description:after{color:#ffd27a}
  .call{padding-bottom:40px}
 }
+/* O carrossel da base tem quatro posições; do quinto projeto em diante, o card espera escondido atrás do mais distante. */
+.card:not([data-slot="main"]):not([data-slot="right"]):not([data-slot="left"]):not([data-slot="far"]){left:0;top:29.57%;width:23.62%;height:48%;z-index:0;opacity:0;pointer-events:none}
+@media(max-width:850px){.card:not([data-slot="main"]):not([data-slot="right"]):not([data-slot="left"]):not([data-slot="far"]){left:16%;top:10%;width:68%;height:80%}}
