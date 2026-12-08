@@ -47,3 +47,23 @@ footer nav a,.offices a{color:#e5ddcf}
 /* O carrossel da base tem quatro posições; do quinto projeto em diante, o card espera escondido atrás do mais distante. */
 .card:not([data-slot="main"]):not([data-slot="right"]):not([data-slot="left"]):not([data-slot="far"]){left:0;top:29.57%;width:23.62%;height:48%;z-index:0;opacity:0;pointer-events:none}
 @media(max-width:850px){.card:not([data-slot="main"]):not([data-slot="right"]):not([data-slot="left"]):not([data-slot="far"]){left:16%;top:10%;width:68%;height:80%}}
+/* Fases de projeto: as cinco etapas da Metodologia Atribi, em sequência. */
+.phases{padding-block:6.5cqw 7cqw}
+.phases-head{display:grid;grid-template-columns:39% 48%;justify-content:space-between;align-items:end;gap:24px}
+.phases-head p{margin:0}
+.phase-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2.2cqw;margin:4cqw 0 0;counter-reset:phase}
+.phase-line{position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,#f2a503,#ffd27a);transform-origin:left center}
+.phase-track li.phase{counter-increment:phase;border:0;padding:0;font-weight:400;font-size:inherit;letter-spacing:0;position:relative}
+.phase-track li.phase:last-child{border:0}
+.phase-track li.phase:before{content:counter(phase,decimal-leading-zero);display:block;margin:34px 0 10px;color:#c98500;font-size:clamp(28px,16px + 1.6cqw,52px);font-weight:650;letter-spacing:-.06em;line-height:1}
+.phase-dot{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #f2a503;box-shadow:0 0 0 5px #f2a50526}
+.phase h3{font-size:clamp(18px,12px + .6cqw,26px);letter-spacing:-.035em;line-height:1.15;margin-bottom:10px}
+.phase p{font-size:clamp(14px,12px + .22cqw,17px);line-height:1.5}
+@media(max-width:850px){
+ .phases{padding-block:56px}
+ .phases-head{grid-template-columns:1fr}
+ .phase-track{grid-template-columns:1fr;gap:28px;margin-top:32px;padding-left:40px}
+ .phase-line{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(#f2a503,#ffd27a);transform-origin:center top}
+ .phase-dot{left:-40px}
+ .phase-track li.phase:before{margin:0 0 6px}
+}
