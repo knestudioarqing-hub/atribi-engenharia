@@ -12,10 +12,37 @@
     <link rel="stylesheet" href="responsive.css?v=5" />
     <link rel="stylesheet" href="motion.css?v=7" />
     <link rel="stylesheet" href="brand.css?v=1" />
+    <script>
+      // A abertura aparece uma vez por visita e nunca para quem prefere menos movimento.
+      try {
+        if (!sessionStorage.getItem("atribi-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("intro");
+          sessionStorage.setItem("atribi-intro", "1");
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="intro.css?v=1" />
+    <script defer src="intro.js?v=1"></script>
+
     <script defer src="app.js?v=7"></script>
     <script defer src="phases.js?v=1"></script>
   </head>
   <body>
+    <div class="intro-screen" aria-hidden="true">
+      <div class="intro-stage">
+        <svg class="intro-mark" viewBox="0 0 1080 1080">
+          <circle class="intro-circle" cx="540" cy="540" r="540" fill="#f2a503" />
+          <path class="intro-a" fill="#000" d="M540 170 837 833H765L540 340 447 543 358 578Z" />
+          <path class="intro-band" fill="#fff" d="M358 578 447 543 380 693 837 488V560L245 832Z" />
+          <circle class="intro-dot" cx="540" cy="495" r="12" fill="#000" />
+          <circle class="intro-dot" cx="516" cy="536" r="12" fill="#000" />
+          <circle class="intro-dot" cx="563" cy="536" r="12" fill="#000" />
+        </svg>
+        <div class="intro-name"><strong>Atribi</strong><span>ENGENHARIA</span></div>
+        <div class="intro-bar"><i></i></div>
+      </div>
+      <span class="intro-skip">Pular abertura</span>
+    </div>
     <a class="skip" href="#sobre">Ir ao conteúdo</a>
     <main>
       <section class="hero panel" id="inicio" aria-label="Atribi Engenharia">

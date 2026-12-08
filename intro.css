@@ -1,0 +1,34 @@
+/* Abertura: a logo da Atribi se monta e a cortina revela o site. */
+.intro-screen{display:none}
+html.intro .intro-screen{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#161513;color:#fff;cursor:pointer;overflow:hidden}
+html.intro body{overflow:hidden}
+/* O site espera a abertura terminar para começar as próprias animações. */
+html.intro main *,html.intro main *::before,html.intro main *::after{animation-play-state:paused!important}
+.intro-screen:before{content:"";position:absolute;inset:0;background:#f2a503;transform:translateY(100%)}
+.intro-stage{display:grid;justify-items:center;gap:clamp(18px,3vh,30px)}
+.intro-mark{width:clamp(120px,22vmin,210px);overflow:visible}
+.intro-circle{transform-origin:540px 540px;animation:intro-circle .9s cubic-bezier(.2,.9,.25,1.15) .15s both}
+.intro-a{clip-path:inset(100% 0 0 0);animation:intro-a .8s cubic-bezier(.6,.05,.2,1) .75s both}
+.intro-band{clip-path:inset(0 100% 0 0);animation:intro-band .65s cubic-bezier(.6,.05,.2,1) 1.3s both}
+.intro-dot{transform-box:fill-box;transform-origin:center;animation:intro-dot .38s cubic-bezier(.3,1.6,.5,1) both}
+.intro-dot:nth-of-type(2){animation-delay:1.75s}.intro-dot:nth-of-type(3){animation-delay:1.85s}.intro-dot:nth-of-type(4){animation-delay:1.95s}
+.intro-name{display:grid;justify-items:center;gap:6px;font-family:DM,Arial,sans-serif}
+.intro-name strong{font-size:clamp(26px,4.4vmin,44px);font-weight:700;letter-spacing:-.04em;line-height:1;clip-path:inset(0 0 100% 0);animation:intro-rise .7s cubic-bezier(.18,.78,.24,1) 1.55s both}
+.intro-name span{font-size:clamp(11px,1.5vmin,14px);font-weight:600;letter-spacing:.42em;color:#f2a503;opacity:0;animation:intro-fade .6s ease 1.9s both}
+.intro-bar{width:clamp(120px,22vmin,210px);height:2px;background:#ffffff1f;overflow:hidden}
+.intro-bar i{display:block;height:100%;background:#f2a503;transform:scaleX(0);transform-origin:left;animation:intro-bar 2.3s cubic-bezier(.45,.05,.25,1) .2s both}
+.intro-skip{position:absolute;bottom:clamp(18px,4vh,34px);font:500 12px DM,Arial,sans-serif;letter-spacing:.08em;color:#ffffff73;opacity:0;animation:intro-fade .5s ease 1.2s both}
+/* Saída: a faixa amarela cruza a tela e a cortina sobe. */
+html.intro-out .intro-screen{animation:intro-lift .95s cubic-bezier(.76,0,.24,1) .28s both}
+html.intro-out .intro-screen:before{animation:intro-sweep .9s cubic-bezier(.76,0,.24,1) both}
+html.intro-out .intro-stage{animation:intro-away .5s cubic-bezier(.5,0,.75,0) both}
+@keyframes intro-circle{from{transform:scale(0)}}
+@keyframes intro-a{to{clip-path:inset(0)}}
+@keyframes intro-band{to{clip-path:inset(0)}}
+@keyframes intro-dot{from{transform:scale(0)}}
+@keyframes intro-rise{from{transform:translateY(60%)}to{clip-path:inset(0 0 -10% 0)}}
+@keyframes intro-fade{to{opacity:1}}
+@keyframes intro-bar{to{transform:scaleX(1)}}
+@keyframes intro-away{to{opacity:0;transform:translateY(-28px) scale(.96)}}
+@keyframes intro-sweep{0%{transform:translateY(100%)}55%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+@keyframes intro-lift{to{transform:translateY(-100%)}}
